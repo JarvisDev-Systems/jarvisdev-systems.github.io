@@ -8,30 +8,31 @@
 <meta property="og:title" content="Álbum JarvisDev">
 <meta property="og:description" content="Prórroga, Mazos y dos mazos de cartas de fans.">
 <meta property="og:image" content="https://jarvisdev-systems.github.io/img/og.jpg">
-<meta name="theme-color" content="#1b3fc4">
+<meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="prorroga/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1b3fc4;--table:#0e1f6b;--yellow:#ffd400;--white:#fff;--ink:#0b1a55}
+:root{--table:#0c0c0d;--page:#1b1b1d;--stripe:rgba(255,255,255,.025);--ptext:#f1e6c8;--pfaint:rgba(241,230,200,.35);--title:#d8b45a;--tstrong:#f1e6c8;--ttext:#a99f86;
+  --tag:#d8b45a;--tagink:#111;--btn2:#f1e6c8;--btn2ink:#111;--band:#111;--bandink:#d8b45a;--cromo:#f4ecd8;--ink:#0b1a55}
 *{box-sizing:border-box}
 html{background:var(--table)}
-body{margin:0;color:var(--white);font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tstrong);font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
 
 .wrap{width:min(560px,100%);margin:0 auto;padding:18px 12px 36px}
 .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.mast h1{margin:0;font:400 clamp(48px,14vw,76px)/.84 Anton,Impact,sans-serif;color:var(--yellow);text-transform:uppercase;letter-spacing:.005em}
-.yr{flex:none;font:800 13px Archivo;background:var(--yellow);color:var(--blue);padding:5px 9px;transform:rotate(4deg);margin-bottom:6px}
-.count{margin:8px 0 14px;font:700 14px Archivo;color:#cfdcff}
+.mast h1{margin:0;font:400 clamp(48px,14vw,76px)/.84 Anton,Impact,sans-serif;color:var(--title);text-transform:uppercase;letter-spacing:.005em}
+.yr{flex:none;font:800 13px Archivo;background:var(--tag);color:var(--tagink);padding:5px 9px;transform:rotate(4deg);margin-bottom:6px}
+.count{margin:8px 0 14px;font:700 14px Archivo;color:var(--ttext)}
 
 /* The album: its pages stacked on one spine, turned one at a time. */
 .book{position:relative;perspective:1800px;touch-action:pan-y pinch-zoom}
 .pages{display:grid}
 .page{grid-area:1/1;visibility:hidden;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),var(--blue);
+  color:var(--ptext);background:repeating-linear-gradient(135deg,var(--stripe) 0 14px,transparent 14px 28px),var(--page);
   border-radius:4px 10px 10px 4px;padding:14px 12px 12px;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.55)}
 .page.on{visibility:visible}
 .page.out{visibility:visible;z-index:2;animation:turnOut .7s cubic-bezier(.45,.05,.3,1) forwards}
@@ -39,24 +40,24 @@ a{color:inherit}
 @keyframes turnOut{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
 @keyframes turnIn{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
 .page h2{margin:0 0 12px;font:400 26px/1 Anton,sans-serif;text-transform:uppercase}
-.page .pn{display:block;text-align:right;margin-top:10px;font:400 18px Anton;color:rgba(255,255,255,.55)}
+.page .pn{display:block;text-align:right;margin-top:10px;font:400 18px Anton;color:var(--pfaint)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
 
-.slot{position:relative;border:2px dashed rgba(255,255,255,.32);border-radius:10px;aspect-ratio:5/7.2}
-.slot .n{position:absolute;top:8px;left:10px;font:400 22px Anton;color:rgba(255,255,255,.42)}
-.slot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 13px Archivo;color:rgba(255,255,255,.6);padding:0 10px}
-.slot .empty b{display:block;font:400 54px/1 Anton;color:rgba(255,255,255,.22)}
+.slot{position:relative;border:2px dashed var(--pfaint);border-radius:10px;aspect-ratio:5/7.2}
+.slot .n{position:absolute;top:8px;left:10px;font:400 22px Anton;color:var(--pfaint)}
+.slot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 13px Archivo;color:var(--pfaint);padding:0 10px}
+.slot .empty b{display:block;font:400 54px/1 Anton;opacity:.6}
 
 /* A cromo: a sticker with its number, a stage that comes alive while it is hovered or held, and its band. */
-.cromo{position:absolute;inset:-3px;display:flex;flex-direction:column;background:var(--white);border-radius:9px;padding:6px;text-decoration:none;color:var(--ink);
+.cromo{position:absolute;inset:-3px;display:flex;flex-direction:column;background:var(--cromo);border-radius:9px;padding:6px;text-decoration:none;color:var(--ink);
   transform:rotate(var(--r));box-shadow:0 7px 16px rgba(0,0,25,.38);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .cromo:hover,.cromo.play,.cromo:focus-visible{transform:rotate(0) scale(1.04);box-shadow:0 12px 26px rgba(0,0,25,.5);z-index:3}
 .cromo:active{transform:rotate(0) scale(1.01)}
-.num{position:absolute;top:10px;left:10px;z-index:4;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--blue);font:400 17px/30px Anton;text-align:center}
+.num{position:absolute;top:10px;left:10px;z-index:4;width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--tagink);font:400 17px/30px Anton;text-align:center}
 .st{--ps:paused;position:relative;flex:1;border-radius:5px;overflow:hidden;background:#000;isolation:isolate}
 .cromo:hover .st,.cromo.play .st,.cromo:focus-visible .st{--ps:running}
-.band{margin-top:6px;background:var(--c);color:var(--white);padding:6px 8px 7px;border-radius:4px}
+.band{margin-top:6px;background:var(--band);color:var(--bandink);padding:6px 8px 7px;border-radius:4px}
 .band b{display:block;padding-top:.12em;font:400 clamp(16px,4.8vw,24px)/1.08 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .band span{display:block;margin-top:2px;font:700 12px Archivo;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -67,12 +68,12 @@ a{color:inherit}
 .m > i{position:absolute;left:0;top:0;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}
 .m.r > i{background:#d7263d}
 .m.b > i{background:#1e6fe6}
-.m.k > i{width:12%;border-color:var(--yellow)}
+.m.k > i{width:12%;border-color:#ffd400}
 .m.ball > i{width:6.5%;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
 .live{position:absolute;top:6px;right:6px;z-index:3;background:var(--ink);color:#fff;font:800 9px/1 Archivo;padding:4px 6px 4px 14px;border-radius:2px}
 .live::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#ff3b5c;animation:blink 1s steps(2,jump-none) infinite}
 @keyframes blink{0%{opacity:1}100%{opacity:.15}}
-.gol{position:absolute;left:50%;top:36%;z-index:3;font:400 clamp(28px,9vw,44px)/1 Anton;color:var(--yellow);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;opacity:0;
+.gol{position:absolute;left:50%;top:36%;z-index:3;font:400 clamp(28px,9vw,44px)/1 Anton;color:#ffd400;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;opacity:0;
   transform:translate(-50%,-50%) rotate(-8deg);animation:gol 8s linear infinite}
 @keyframes gol{0%,36%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}39%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.18)}42%,54%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}57%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
 .flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;animation:flash 8s linear infinite}
@@ -134,7 +135,7 @@ a{color:inherit}
 .st *,.st *::before,.st *::after{animation-play-state:var(--ps)!important}
 
 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-.nav button{display:grid;place-items:center;background:var(--yellow);color:var(--blue);border:0;width:56px;height:48px;border-radius:6px;cursor:pointer;transition:transform .15s,opacity .15s}
+.nav button{display:grid;place-items:center;background:var(--tag);color:var(--tagink);border:0;width:56px;height:48px;border-radius:6px;cursor:pointer;transition:transform .15s,opacity .15s}
 .nav button svg{width:22px;height:22px}
 .nav button:hover{transform:translateY(-1px)}
 .nav button:active{transform:scale(.94)}
@@ -145,8 +146,8 @@ a{color:inherit}
 .cta a{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;padding:8px;font:400 19px Anton;text-transform:uppercase;text-decoration:none;border-radius:6px;transition:transform .15s}
 .cta a:hover{transform:translateY(-2px)}
 .cta a:active{transform:scale(.97)}
-.cta .a1{background:var(--yellow);color:var(--blue)}.cta .a2{background:var(--white);color:var(--blue)}
-.foot{margin-top:18px;font:700 13px/1.5 Archivo;color:#c4d2ff}
+.cta .a1{background:var(--tag);color:var(--tagink)}.cta .a2{background:var(--btn2);color:var(--btn2ink)}
+.foot{margin-top:18px;font:700 13px/1.5 Archivo;color:var(--ttext)}
 .foot p{margin:0 0 6px}
 
 @media (min-width:900px){
@@ -192,7 +193,7 @@ a{color:inherit}
                 <span class="live">EN DIRECTO</span>
                 <span class="sheen"></span>
               </span>
-              <span class="band" style="--c:#c8102e"><b>Prórroga</b><span>Liga de LaLiga</span></span>
+              <span class="band"><b>Prórroga</b><span>Liga de LaLiga</span></span>
             </a>
           </div>
 
@@ -203,7 +204,7 @@ a{color:inherit}
                 <img class="bg" src="img/cromos/mazos-fondo.jpg" alt="">
                 <span class="deck"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span></span>
               </span>
-              <span class="band" style="--c:#6d4bd8"><b>Mazos</b><span>Tus mazos de Magic</span></span>
+              <span class="band"><b>Mazos</b><span>Tus mazos de Magic</span></span>
             </a>
           </div>
 
@@ -213,7 +214,7 @@ a{color:inherit}
               <span class="st r6bg" aria-hidden="true">
                 <span class="fan"><img src="img/cromos/r6-ash.jpg" alt=""><img src="img/cromos/r6-doc.jpg" alt=""><img src="img/cromos/r6-clutch.jpg" alt=""><img src="img/cromos/r6-echo.jpg" alt=""><img src="img/cromos/r6-hibana.jpg" alt=""></span>
               </span>
-              <span class="band" style="--c:#e8771a"><b>Rainbow Six</b><span>Cartas de fans</span></span>
+              <span class="band"><b>Rainbow Six</b><span>Cartas de fans</span></span>
             </a>
           </div>
 
@@ -224,7 +225,7 @@ a{color:inherit}
                 <img class="bg" src="img/cromos/lyoko-fondo.jpg" alt="">
                 <span class="fan"><img src="img/cromos/ly-sector5.jpg" alt=""><img src="img/cromos/ly-william-sf.jpg" alt=""><img src="img/cromos/ly-jeremy.jpg" alt=""><img src="img/cromos/ly-aelita-spectre.jpg" alt=""><img src="img/cromos/ly-code-lyoko.jpg" alt=""></span>
               </span>
-              <span class="band" style="--c:#0a7fd1"><b>Código Lyoko</b><span>Cartas de fans</span></span>
+              <span class="band"><b>Código Lyoko</b><span>Cartas de fans</span></span>
             </a>
           </div>
         </div>
