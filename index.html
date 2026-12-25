@@ -324,9 +324,9 @@ ul{padding:0;list-style:none}
       var f=it.dataset.for.split(' ');
       it.hidden=!(f.indexOf('all')>-1||f.indexOf(d)>-1);
     });
-    try{ localStorage.setItem('jd:device',d); }catch(e){}
   }
-  buttons.forEach(function(b){ b.addEventListener('click',function(){ setDevice(b.dataset.dev); }); });
+  // Only a choice the visitor made is remembered; a guess is made again on every visit.
+  buttons.forEach(function(b){ b.addEventListener('click',function(){ setDevice(b.dataset.dev); try{ localStorage.setItem('jd:device',b.dataset.dev); }catch(e){} }); });
   setDevice(saved||guess);
 
   // The painting drifts a little slower than the page.
