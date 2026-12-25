@@ -34,6 +34,14 @@ paths, private apps) out of the page and out of this file.
   Bellingham, Mbappé, Valverde, Vinícius and Courtois. Positions are `translate(x%, y%)` of the pitch, one
   `@keyframes` per player.
 
+- **Mazos** is ten card backs, each with its own keyframes (`sh0`...`sh9`, 8 s): cut in two, riffled back a card
+  from each hand at a time, squared and tapped, spread into a fan with a wave along it, closed, and the top card
+  flicked into a spin and caught. Even levels sit in the left hand and odd in the right, so the riffle lands every card
+  back on its own level and nothing reorders at the loop. The keyframes were written by a small script; to change the
+  shuffle, change them all together and check the loop again.
+- **R6 and Lyoko** are a carousel (`car`, 10 s, five cards, 2 s each): the next card waits on the right, comes to the
+  middle and leaves on the left; the dots under it say which is showing. A card's number fades while it plays.
+
 ## Images live in this repo, on purpose
 
 A public page cannot load images from the funnel on a phone inside the tailnet (Private Network Access), so every
@@ -42,7 +50,8 @@ picture is a copy in `img/`:
 - `img/cromos/caras/*.png`: player faces, 72 px, from Prórroga's image cache
   (`https://casa-server.tail9d965e.ts.net/football/img?kind=player&id=<sofascore id>`).
 - `img/cromos/r6-*.jpg`, `ly-*.jpg`: cards from the R6 and Lyoko card sites on the home server, resized to 240 px
-  wide. **When the R6 cards get their art, copy them again.**
+  wide. The R6 cards carry temporary art (Jaume, 2026-12-25: "es el temporal para tener algo"); copy them
+  again when the art changes.
 - `img/cromos/dorso.jpg`: the Magic card back from the Mazos app; `mazos-fondo.jpg`, `lyoko-fondo.jpg`: backgrounds.
 - `img/og.jpg`: the link preview, a 1200 × 630 capture of the page.
 
