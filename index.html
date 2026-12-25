@@ -3,340 +3,310 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JarvisDev: juegos y cartas hechos en casa</title>
-<meta name="description" content="Prórroga, Mazos y las cartas de Rainbow Six Siege y Código Lyoko: lo que Jaume hace para jugar con los amigos.">
-<meta property="og:title" content="Juegos y cartas hechos en casa">
+<title>Álbum JarvisDev</title>
+<meta name="description" content="El álbum de Jaume: Prórroga, Mazos y las cartas de Rainbow Six Siege y Código Lyoko.">
+<meta property="og:title" content="Álbum JarvisDev">
 <meta property="og:description" content="Prórroga, Mazos y dos mazos de cartas de fans.">
 <meta property="og:image" content="https://jarvisdev-systems.github.io/img/og.jpg">
-<meta name="theme-color" content="#062b8a">
+<meta name="theme-color" content="#1b3fc4">
 <link rel="icon" href="prorroga/icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#e6dbc7; --paper-2:#ddd0b9; --ink:#062b8a; --muted:#3a5aa8; --ground:#062b8a; --on-ground:#e6dbc7;
-  --s-small:clamp(.8125rem,.79rem + .1vw,.875rem);
-  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
-  --s-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
-  --s-title:clamp(1.5rem,1.2rem + 1.2vw,2rem);
-  --s-head:clamp(2rem,1.3rem + 3.2vw,4rem);
-  --m:16px; --r:20px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-@media (min-width:768px){:root{--m:32px}}
+:root{--blue:#1b3fc4;--table:#0e1f6b;--yellow:#ffd400;--white:#fff;--ink:#0b1a55}
 *{box-sizing:border-box}
-html{background:var(--ground);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:"Boska",Georgia,serif;font-size:var(--s-body);line-height:1.5;letter-spacing:.005em}
-img{display:block;max-width:100%;height:auto}
+html{background:var(--table)}
+body{margin:0;color:var(--white);font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
-h1,h2,h3,p,ul{margin:0}
-ul{padding:0;list-style:none}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.on-ground :focus-visible,.hero :focus-visible{outline-color:var(--on-ground)}
-.hero-card :focus-visible{outline-color:var(--ink)}
-.skip{position:absolute;left:var(--m);top:-60px;background:var(--paper);color:var(--ink);padding:10px 14px;z-index:10}
-.skip:focus{top:var(--m)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
-/* Buttons: one shape for the whole page, square and flat. */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--paper);
-  text-decoration:none;font-weight:500;font-size:var(--s-body);transition:transform .18s var(--ease),background-color .18s}
-.btn:hover{background:#0a3cb8}
-.btn:active{transform:scale(.97)}
-.link{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.06em;transition:opacity .18s}
-.link:hover{text-decoration-thickness:.12em}
+.wrap{width:min(560px,100%);margin:0 auto;padding:18px 12px 36px}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.mast h1{margin:0;font:400 clamp(48px,14vw,76px)/.84 Anton,Impact,sans-serif;color:var(--yellow);text-transform:uppercase;letter-spacing:.005em}
+.yr{flex:none;font:800 13px Archivo;background:var(--yellow);color:var(--blue);padding:5px 9px;transform:rotate(4deg);margin-bottom:6px}
+.count{margin:8px 0 14px;font:700 14px Archivo;color:#cfdcff}
 
-/* The first screen: one card dealt on the card players' table. */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:var(--m);overflow:hidden;background:#2a1c12}
-.hero-pic{position:absolute;inset:-4%;width:108%;height:108%!important;object-fit:cover;object-position:50% 45%;filter:brightness(.62)}
-.hero-card{position:relative;width:min(100%,500px,calc((100svh - 2 * var(--m)) * 5 / 7));aspect-ratio:5/7;background:var(--paper);
-  border-radius:var(--r);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.hero-card h1{font-size:var(--s-head);font-weight:400;line-height:.95;letter-spacing:-.02em;text-wrap:balance}
-.facts{font-size:var(--s-lead);line-height:1.25;display:grid;gap:4px}
-.lede{margin-top:14px;max-width:30ch}
-.card-foot{display:grid;grid-template-columns:1fr auto;gap:14px 16px;align-items:center}
-.card-foot .btn{grid-column:1/-1}
-.credit{font-size:var(--s-small);color:var(--muted)}
-.card-foot .link{font-size:var(--s-small);justify-self:end}
-@media (min-width:768px){
-  .card-foot{grid-template-columns:1fr auto 1fr}
-  .card-foot .btn{grid-column:2;grid-row:1}
-  .card-foot .credit{grid-column:1;grid-row:1}
-  .card-foot .link{grid-column:3;grid-row:1}
+/* The album: its pages stacked on one spine, turned one at a time. */
+.book{position:relative;perspective:1800px;touch-action:pan-y pinch-zoom}
+.pages{display:grid}
+.page{grid-area:1/1;visibility:hidden;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),var(--blue);
+  border-radius:4px 10px 10px 4px;padding:14px 12px 12px;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.55)}
+.page.on{visibility:visible}
+.page.out{visibility:visible;z-index:2;animation:turnOut .7s cubic-bezier(.45,.05,.3,1) forwards}
+.page.in{visibility:visible;z-index:2;animation:turnIn .7s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes turnOut{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes turnIn{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
+.page h2{margin:0 0 12px;font:400 26px/1 Anton,sans-serif;text-transform:uppercase}
+.page .pn{display:block;text-align:right;margin-top:10px;font:400 18px Anton;color:rgba(255,255,255,.55)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+
+.slot{position:relative;border:2px dashed rgba(255,255,255,.32);border-radius:10px;aspect-ratio:5/7.2}
+.slot .n{position:absolute;top:8px;left:10px;font:400 22px Anton;color:rgba(255,255,255,.42)}
+.slot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 13px Archivo;color:rgba(255,255,255,.6);padding:0 10px}
+.slot .empty b{display:block;font:400 54px/1 Anton;color:rgba(255,255,255,.22)}
+
+/* A cromo: a sticker with its number, a stage that comes alive while it is hovered or held, and its band. */
+.cromo{position:absolute;inset:-3px;display:flex;flex-direction:column;background:var(--white);border-radius:9px;padding:6px;text-decoration:none;color:var(--ink);
+  transform:rotate(var(--r));box-shadow:0 7px 16px rgba(0,0,25,.38);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
+.cromo:hover,.cromo.play,.cromo:focus-visible{transform:rotate(0) scale(1.04);box-shadow:0 12px 26px rgba(0,0,25,.5);z-index:3}
+.cromo:active{transform:rotate(0) scale(1.01)}
+.num{position:absolute;top:10px;left:10px;z-index:4;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--blue);font:400 17px/30px Anton;text-align:center}
+.st{--ps:paused;position:relative;flex:1;border-radius:5px;overflow:hidden;background:#000;isolation:isolate}
+.cromo:hover .st,.cromo.play .st,.cromo:focus-visible .st{--ps:running}
+.band{margin-top:6px;background:var(--c);color:var(--white);padding:6px 8px 7px;border-radius:4px}
+.band b{display:block;padding-top:.12em;font:400 clamp(16px,4.8vw,24px)/1.08 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band span{display:block;margin-top:2px;font:700 12px Archivo;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 1. Prórroga: a made-up match on a loop; every player and the ball end where they start. */
+.pitch{background:repeating-linear-gradient(180deg,#213f84 0 12.5%,#1c376f 12.5% 25%)}
+.pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.m{position:absolute;inset:0;animation:8s ease-in-out infinite}
+.m > i{position:absolute;left:0;top:0;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}
+.m.r > i{background:#d7263d}
+.m.b > i{background:#1e6fe6}
+.m.k > i{width:12%;border-color:var(--yellow)}
+.m.ball > i{width:6.5%;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.live{position:absolute;top:6px;right:6px;z-index:3;background:var(--ink);color:#fff;font:800 9px/1 Archivo;padding:4px 6px 4px 14px;border-radius:2px}
+.live::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#ff3b5c;animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{0%{opacity:1}100%{opacity:.15}}
+.gol{position:absolute;left:50%;top:36%;z-index:3;font:400 clamp(28px,9vw,44px)/1 Anton;color:var(--yellow);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;opacity:0;
+  transform:translate(-50%,-50%) rotate(-8deg);animation:gol 8s linear infinite}
+@keyframes gol{0%,36%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}39%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.18)}42%,54%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}57%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;animation:flash 8s linear infinite}
+@keyframes flash{0%,36%{opacity:0}37%{opacity:.35}41%,100%{opacity:0}}
+.sheen{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sheen::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.38) 48%,rgba(255,140,220,.22) 52%,rgba(120,240,255,.22) 56%,transparent 64%);transform:translateX(-70%);animation:sheen 4s linear infinite;mix-blend-mode:screen}
+@keyframes sheen{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+
+/* Red builds up left, right, centre and scores at the top; blue kicks off and loses it back at the centre. */
+@keyframes ball{0%{transform:translate(50%,52%)}10%{transform:translate(26%,42%)}20%{transform:translate(72%,36%)}30%{transform:translate(46%,22%)}36%{transform:translate(53%,2%);opacity:1}55%{transform:translate(53%,2%);opacity:1}56%{transform:translate(53%,2%);opacity:0}58%{transform:translate(50%,50%);opacity:0}60%{transform:translate(50%,50%);opacity:1}70%{transform:translate(30%,62%)}80%{transform:translate(65%,68%)}100%{transform:translate(50%,52%)}}
+@keyframes r1{0%{transform:translate(50%,56%)}20%{transform:translate(50%,46%)}36%{transform:translate(54%,30%)}55%{transform:translate(50%,40%)}62%{transform:translate(52%,58%)}100%{transform:translate(50%,56%)}}
+@keyframes r2{0%{transform:translate(27%,47%)}10%{transform:translate(25%,44%)}30%{transform:translate(28%,27%)}50%{transform:translate(31%,31%)}80%{transform:translate(28%,48%)}100%{transform:translate(27%,47%)}}
+@keyframes r3{0%{transform:translate(72%,44%)}20%{transform:translate(73%,38%)}36%{transform:translate(65%,17%)}60%{transform:translate(70%,37%)}100%{transform:translate(72%,44%)}}
+@keyframes r4{0%{transform:translate(44%,31%)}30%{transform:translate(45%,24%)}36%{transform:translate(49%,15%)}50%{transform:translate(44%,23%)}75%{transform:translate(42%,36%)}100%{transform:translate(44%,31%)}}
+@keyframes rk{0%{transform:translate(50%,93%)}70%{transform:translate(40%,92%)}80%{transform:translate(61%,92%)}100%{transform:translate(50%,93%)}}
+@keyframes bk{0%{transform:translate(50%,7%)}30%{transform:translate(55%,7%)}36%{transform:translate(39%,6%)}45%{transform:translate(44%,7%)}100%{transform:translate(50%,7%)}}
+@keyframes b1{0%{transform:translate(38%,25%)}30%{transform:translate(42%,23%)}40%{transform:translate(47%,19%)}58%{transform:translate(50%,46%)}72%{transform:translate(40%,56%)}100%{transform:translate(38%,25%)}}
+@keyframes b2{0%{transform:translate(64%,21%)}20%{transform:translate(69%,29%)}36%{transform:translate(58%,11%)}60%{transform:translate(62%,42%)}100%{transform:translate(64%,21%)}}
+@keyframes b3{0%{transform:translate(28%,60%)}60%{transform:translate(31%,57%)}70%{transform:translate(30%,65%)}80%{transform:translate(34%,71%)}100%{transform:translate(28%,60%)}}
+@keyframes b4{0%{transform:translate(68%,63%)}60%{transform:translate(67%,61%)}80%{transform:translate(65%,71%)}90%{transform:translate(62%,66%)}100%{transform:translate(68%,63%)}}
+
+/* 2. Mazos: the top card is cut off and slid under the deck, one card a second, for ever. */
+.felt > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.2)}
+.deck{position:absolute;inset:0;display:grid;place-items:center}
+.deck .c{grid-area:1/1;width:50%;aspect-ratio:488/680;border-radius:5%/3.6%;background:url(img/cromos/dorso.jpg) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.55);animation:shuffle 6s ease-in-out infinite}
+.deck .c:nth-child(2){animation-delay:-1s}.deck .c:nth-child(3){animation-delay:-2s}
+.deck .c:nth-child(4){animation-delay:-3s}.deck .c:nth-child(5){animation-delay:-4s}.deck .c:nth-child(6){animation-delay:-5s}
+@keyframes shuffle{
+  0%{transform:translate(0,-6%) rotate(-2deg);z-index:6}
+  6%{transform:translate(56%,-14%) rotate(14deg);z-index:7}
+  10%{transform:translate(62%,2%) rotate(8deg);z-index:7}
+  10.01%{z-index:0}
+  15%{transform:translate(0,6%) rotate(3deg);z-index:0}
+  16.67%{transform:translate(0,6%) rotate(3deg);z-index:1}
+  33.33%{transform:translate(0,3.6%) rotate(-1deg);z-index:2}
+  50%{transform:translate(0,1.2%) rotate(2deg);z-index:3}
+  66.67%{transform:translate(0,-1.2%) rotate(-3deg);z-index:4}
+  83.33%{transform:translate(0,-3.6%) rotate(1deg);z-index:5}
+  100%{transform:translate(0,-6%) rotate(-2deg);z-index:6}}
+
+/* 3 and 4. The fan cards: five in a hand, each moves one place along and the last comes round to the front again. */
+.r6bg{background:repeating-linear-gradient(135deg,#1a1d28 0 10px,#151822 10px 20px)}
+.lybg > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.fan{position:absolute;inset:0;display:grid;place-items:center;padding-top:14%}
+.fan img{grid-area:1/1;width:48%;height:auto;border-radius:4%/3%;transform-origin:50% 175%;box-shadow:0 2px 8px rgba(0,0,0,.6);animation:fan 10s ease-in-out infinite}
+.fan img:nth-child(2){animation-delay:-2s}.fan img:nth-child(3){animation-delay:-4s}
+.fan img:nth-child(4){animation-delay:-6s}.fan img:nth-child(5){animation-delay:-8s}
+@keyframes fan{
+  0%,12%{transform:rotate(-20deg) translateY(0) scale(1);z-index:1;opacity:1}
+  20%,32%{transform:rotate(-10deg) translateY(0) scale(1);z-index:2;opacity:1}
+  40%,52%{transform:rotate(0deg) translateY(-6%) scale(1.08);z-index:5;opacity:1}
+  60%,72%{transform:rotate(10deg) translateY(0) scale(1);z-index:4;opacity:1}
+  80%,92%{transform:rotate(20deg) translateY(0) scale(1);z-index:3;opacity:1}
+  95%{transform:rotate(28deg) translateY(4%) scale(.96);z-index:0;opacity:0}
+  97%{transform:rotate(-28deg) translateY(4%) scale(.96);z-index:0;opacity:0}
+  100%{transform:rotate(-20deg) translateY(0) scale(1);z-index:1;opacity:1}}
+
+/* Everything on a stage waits on its first frame until its cromo is hovered, focused or held. */
+.st *,.st *::before,.st *::after{animation-play-state:var(--ps)!important}
+
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.nav button{display:grid;place-items:center;background:var(--yellow);color:var(--blue);border:0;width:56px;height:48px;border-radius:6px;cursor:pointer;transition:transform .15s,opacity .15s}
+.nav button svg{width:22px;height:22px}
+.nav button:hover{transform:translateY(-1px)}
+.nav button:active{transform:scale(.94)}
+.nav button[disabled]{opacity:.3;cursor:default;transform:none}
+.nav span{font:400 19px Anton;letter-spacing:.04em}
+
+.cta{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;padding:8px;font:400 19px Anton;text-transform:uppercase;text-decoration:none;border-radius:6px;transition:transform .15s}
+.cta a:hover{transform:translateY(-2px)}
+.cta a:active{transform:scale(.97)}
+.cta .a1{background:var(--yellow);color:var(--blue)}.cta .a2{background:var(--white);color:var(--blue)}
+.foot{margin-top:18px;font:700 13px/1.5 Archivo;color:#c4d2ff}
+.foot p{margin:0 0 6px}
+
+@media (min-width:900px){
+  .wrap{width:min(1080px,100%);padding:36px 24px 48px}
+  .page{padding:20px 22px 16px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:22px}
+  .cta{max-width:520px}
 }
-
-/* The four things, filed like cards in a box: each one a paper band with its own tab. */
-.stack{padding:clamp(96px,12vw,180px) var(--m) 0;max-width:1440px;margin:0 auto}
-.stack > h2{color:var(--on-ground);font-size:var(--s-head);font-weight:400;line-height:1;letter-spacing:-.02em;margin-bottom:64px}
-.band{--tab:44px;position:relative;margin-top:calc(var(--tab) + 4px);background:var(--bg);color:var(--ink);border-radius:0 var(--r) 0 0}
-.band:first-of-type{margin-top:var(--tab)}
-.band{--bg:var(--paper)}
-.band:nth-of-type(even){--bg:var(--paper-2)}
-.tab{position:absolute;left:var(--tx,0);top:calc(-1 * var(--tab) + 1px);height:var(--tab);min-width:180px;padding:0 28px;display:flex;align-items:center;
-  background:var(--bg);font-size:var(--s-lead);font-weight:500;line-height:1;letter-spacing:-.01em;
-  clip-path:polygon(0 100%,14px 0,calc(100% - 14px) 0,100% 100%)}
-.strip{height:56px;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;font-size:var(--s-small)}
-.body{padding:0 20px 28px;display:grid;gap:20px}
-.body img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b0f1a}
-.desc{display:grid;gap:20px;align-content:start}
-.desc p{max-width:42ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-@media (min-width:1024px){
-  .band{--tab:48px;position:sticky;top:calc(var(--tab) + var(--i) * 64px);height:calc(100svh - var(--tab) - var(--i) * 64px - 16px);min-height:520px;z-index:var(--i)}
-  .band:nth-of-type(1){--i:0;--tx:0px}
-  .band:nth-of-type(2){--i:1;--tx:232px}
-  .band:nth-of-type(3){--i:2;--tx:464px}
-  .band:nth-of-type(4){--i:3;--tx:696px}
-  .strip{height:64px;padding:0 32px}
-  .body{grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 32px 32px}
-  .body img{grid-column:1/8;aspect-ratio:16/10}
-  .desc{grid-column:9/13}
-  .stack{padding-bottom:16px}
-}
-
-/* La carta: the whole list as one printed menu sheet. */
-.carta{padding:clamp(120px,14vw,200px) 10px 0}
-.sheet{position:relative;width:min(640px,100%);margin:0 auto;background:var(--paper);padding:44px 28px 52px}
-.scallop{position:absolute;left:0;width:100%;height:14px;display:block}
-.scallop.top{top:-13px}
-.scallop.bot{bottom:-13px;transform:scaleY(-1)}
-.sheet h2{text-align:center;font-size:var(--s-head);font-weight:400;line-height:1;letter-spacing:-.02em}
-.note{text-align:center;font-size:var(--s-small);color:var(--muted);margin-top:10px}
-.device{display:none;grid-template-columns:repeat(3,1fr);gap:6px;margin:32px auto 0;max-width:420px}
-.js .device{display:grid}
-.device button{font:inherit;font-size:var(--s-small);font-weight:500;min-height:44px;border:0;background:var(--paper-2);color:var(--ink);cursor:pointer;
-  transition:transform .18s var(--ease),background-color .18s,color .18s}
-.device button:hover{background:#d2c3a8}
-.device button:active{transform:scale(.97)}
-.device button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.group{margin-top:48px}
-.group h3{text-align:center;font-size:var(--s-lead);font-weight:500;line-height:1.1;margin-bottom:20px}
-.items{display:grid;gap:16px;max-width:420px;margin:0 auto}
-.item{display:grid;grid-template-columns:1fr auto;column-gap:16px;transition:opacity .25s,transform .25s var(--ease)}
-.item[hidden]{display:none}
-.item .what{font-size:var(--s-body);font-weight:500}
-.item .where{font-size:var(--s-body);font-variant-numeric:tabular-nums;text-align:right}
-.item .why{grid-column:1/-1;font-size:var(--s-small);color:var(--muted);line-height:1.4}
-.hours{text-align:center;margin-top:52px;font-size:var(--s-small);line-height:1.6}
-@media (min-width:768px){.sheet{padding:64px 64px 72px}}
-
-/* The footer is the back of the card. */
-.back{padding:clamp(120px,14vw,200px) var(--m) var(--m)}
-.back-panel{position:relative;max-width:1200px;margin:0 auto;background:var(--paper);padding:48px 24px 28px;display:grid;gap:36px}
-.back-panel .scallop.top{top:-13px}
-.signoff{font-size:var(--s-title);line-height:1.05;letter-spacing:-.01em;max-width:14ch}
-.msg{margin-top:14px;max-width:40ch}
-.addr{display:grid;gap:12px;font-size:var(--s-body)}
-.stamp{position:absolute;top:24px;right:24px;width:64px;padding:6px;background:var(--paper-2)}
-.stamp img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.imprint{grid-column:1/-1;text-align:center;font-size:var(--s-small);color:var(--muted);max-width:70ch;margin:0 auto}
-.back-panel > div:first-child{padding-right:84px}
-@media (min-width:768px){
-  .back-panel{grid-template-columns:1fr 1fr;padding:72px 56px 32px;column-gap:56px;min-height:420px}
-  .stamp{width:88px;top:40px;right:56px}
-  .addr{align-content:start;padding-top:120px;font-size:var(--s-lead)}
-  .back-panel > div:first-child{padding-right:0}
-}
-@media (min-width:1024px){.addr{padding-top:0;padding-right:128px}}
-
-/* Motion. Content stays visible without script; with it, parts rise in as their section arrives. */
-@keyframes drift{from{transform:scale(1.07) translateY(1.5%)}to{transform:none}}
-@keyframes deal{from{opacity:0;transform:translateY(48px) rotate(-5deg)}to{opacity:1;transform:none}}
-.hero-pic{animation:drift 16s var(--ease) both}
-.hero-card{animation:deal 1s .15s var(--ease) both}
-.js .rise{opacity:0;transform:translateY(24px)}
-.js .in .rise,.js .rise.in{opacity:1;transform:none;transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
-.js .band.rise{transform:translateY(32px) rotate(-1.2deg)}
-.js .band.rise.in{transform:none}
-.body img{transition:transform .5s var(--ease)}
-.band:hover .body img{transform:scale(1.015)}
-@media (prefers-reduced-motion:reduce){
-  .hero-pic,.hero-card{animation:none}
-  .js .rise,.js .band.rise{transform:none;transition:opacity .3s}
-  .js .in .rise,.js .rise.in{transition:opacity .3s}
-  .btn:active,.device button:active{transform:none}
-  .band:hover .body img{transform:none}
-}
+@media (prefers-reduced-motion:reduce){.page.out,.page.in{animation-duration:.01s}.cromo{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#cosas">Ir a las cuatro cosas</a>
+<div class="wrap">
+  <header class="mast"><h1>Álbum<br>JarvisDev</h1><span class="yr">2026-27</span></header>
+  <p class="count">4 de 8 cromos</p>
 
-<header class="hero">
-  <img class="hero-pic" id="pic" src="img/cezanne-1920.jpg" srcset="img/cezanne-1000.jpg 1000w, img/cezanne-1920.jpg 1920w" sizes="110vw" width="1920" height="1638"
-       alt="Dos hombres con sombrero juegan a las cartas en una mesa, con una botella entre los dos">
-  <article class="hero-card">
-    <h1>Juegos y cartas hechos en casa</h1>
-    <div>
-      <ul class="facts">
-        <li>Una liga de fútbol entre amigos.</li>
-        <li>Una app para tus mazos de Magic.</li>
-        <li>Dos mazos de cartas de fans.</li>
-      </ul>
-      <p class="lede">Lo monto yo, Jaume, y funciona desde un portátil en mi casa.</p>
-    </div>
-    <div class="card-foot">
-      <a class="btn" href="https://casa-server.tail9d965e.ts.net/mister">Jugar a Prórroga</a>
-      <small class="credit">Fondo: Cézanne, <i>Los jugadores de cartas</i></small>
-      <a class="link" href="#carta">Cómo abrir cada una</a>
-    </div>
-  </article>
-</header>
+  <div class="book" id="book">
+    <div class="pages">
+      <section class="page on" aria-label="Página 1">
+        <h2>Juegos y cartas</h2>
+        <div class="grid">
+          <div class="slot"><span class="n">1</span>
+            <a class="cromo" style="--r:-2deg" href="https://casa-server.tail9d965e.ts.net/mister" aria-label="Prórroga, la liga de LaLiga entre amigos: jugar">
+              <span class="num">1</span>
+              <span class="st pitch" aria-hidden="true">
+                <svg class="lines" viewBox="0 0 100 125" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".9">
+                  <rect x="4" y="3" width="92" height="119"/><line x1="4" y1="62.5" x2="96" y2="62.5"/><circle cx="50" cy="62.5" r="12"/>
+                  <rect x="27" y="3" width="46" height="17"/><rect x="27" y="105" width="46" height="17"/>
+                  <rect x="41" y="0" width="18" height="3" fill="rgba(255,255,255,.35)"/><rect x="41" y="122" width="18" height="3" fill="rgba(255,255,255,.35)"/>
+                </svg>
+                <span class="m r" style="animation-name:r1"><i></i></span>
+                <span class="m r" style="animation-name:r2"><i></i></span>
+                <span class="m r" style="animation-name:r3"><i></i></span>
+                <span class="m r" style="animation-name:r4"><i></i></span>
+                <span class="m r k" style="animation-name:rk"><i></i></span>
+                <span class="m b" style="animation-name:b1"><i></i></span>
+                <span class="m b" style="animation-name:b2"><i></i></span>
+                <span class="m b" style="animation-name:b3"><i></i></span>
+                <span class="m b" style="animation-name:b4"><i></i></span>
+                <span class="m b k" style="animation-name:bk"><i></i></span>
+                <span class="m ball" style="animation-name:ball"><i></i></span>
+                <span class="flash"></span><span class="gol">¡GOL!</span>
+                <span class="live">EN DIRECTO</span>
+                <span class="sheen"></span>
+              </span>
+              <span class="band" style="--c:#c8102e"><b>Prórroga</b><span>Liga de LaLiga</span></span>
+            </a>
+          </div>
 
-<main>
-  <section class="stack on-ground" id="cosas" aria-label="Las cuatro cosas">
-    <h2 class="rise" data-reveal>Cuatro cosas</h2>
+          <div class="slot"><span class="n">2</span>
+            <a class="cromo" style="--r:1.5deg" href="https://casa-server.tail9d965e.ts.net:10000/join" aria-label="Mazos, tus mazos de Magic: entrar">
+              <span class="num">2</span>
+              <span class="st felt" aria-hidden="true">
+                <img class="bg" src="img/cromos/mazos-fondo.jpg" alt="">
+                <span class="deck"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span></span>
+              </span>
+              <span class="band" style="--c:#6d4bd8"><b>Mazos</b><span>Tus mazos de Magic</span></span>
+            </a>
+          </div>
 
-    <article class="band rise" data-reveal id="prorroga">
-      <h3 class="tab">Prórroga</h3>
-      <p class="strip">Fútbol · LaLiga</p>
-      <div class="body">
-        <img src="img/prorroga.jpg" width="692" height="490" loading="lazy" alt="El directo de un partido de Prórroga: el campo visto desde arriba, con las caras de los jugadores de los dos equipos">
-        <div class="desc">
-          <p>La liga de LaLiga de nuestro grupo. Cada uno lleva un club con jugadores de verdad: fichas en el mercado, abres sobres, eliges el once y la táctica. Casi cada día se juega una jornada, minuto a minuto, y la ves en directo. La forma física y la alineación pesan más que fichar al mejor.</p>
-          <p class="acts"><a class="btn" href="https://casa-server.tail9d965e.ts.net/mister">Jugar</a> <a class="link" href="https://casa-server.tail9d965e.ts.net/prorroga.apk">Descargar para Android</a></p>
+          <div class="slot"><span class="n">3</span>
+            <a class="cromo" style="--r:2deg" href="https://casa-server.tail9d965e.ts.net/r6/" aria-label="Rainbow Six Siege, cartas de fans: ver el mazo">
+              <span class="num">3</span>
+              <span class="st r6bg" aria-hidden="true">
+                <span class="fan"><img src="img/cromos/r6-ash.jpg" alt=""><img src="img/cromos/r6-doc.jpg" alt=""><img src="img/cromos/r6-clutch.jpg" alt=""><img src="img/cromos/r6-echo.jpg" alt=""><img src="img/cromos/r6-hibana.jpg" alt=""></span>
+              </span>
+              <span class="band" style="--c:#e8771a"><b>Rainbow Six</b><span>Cartas de fans</span></span>
+            </a>
+          </div>
+
+          <div class="slot"><span class="n">4</span>
+            <a class="cromo" style="--r:-1.5deg" href="https://casa-server.tail9d965e.ts.net/lyoko/" aria-label="Código Lyoko, cartas de fans: ver los mazos">
+              <span class="num">4</span>
+              <span class="st lybg" aria-hidden="true">
+                <img class="bg" src="img/cromos/lyoko-fondo.jpg" alt="">
+                <span class="fan"><img src="img/cromos/ly-sector5.jpg" alt=""><img src="img/cromos/ly-william-sf.jpg" alt=""><img src="img/cromos/ly-jeremy.jpg" alt=""><img src="img/cromos/ly-aelita-spectre.jpg" alt=""><img src="img/cromos/ly-code-lyoko.jpg" alt=""></span>
+              </span>
+              <span class="band" style="--c:#0a7fd1"><b>Código Lyoko</b><span>Cartas de fans</span></span>
+            </a>
+          </div>
         </div>
-      </div>
-    </article>
+        <span class="pn">1</span>
+      </section>
 
-    <article class="band rise" data-reveal id="mazos">
-      <h3 class="tab">Mazos</h3>
-      <p class="strip">Magic · tus mazos</p>
-      <div class="body">
-        <img src="img/mazos.jpg" width="680" height="510" loading="lazy" alt="Mazos en el móvil: un mazo de Commander con su carta, las cartas que tienes de cien y lo que vale">
-        <div class="desc">
-          <p>Tus mazos de Magic en el móvil: qué cartas tienes de cada uno, cuáles te faltan y cuánto cuestan. Cada amigo tiene su copia, con su nombre y su PIN. La primera vez entras con la invitación que te paso yo.</p>
-          <p class="acts"><a class="btn" href="https://casa-server.tail9d965e.ts.net:10000/join">Entrar</a></p>
+      <section class="page" aria-label="Página 2">
+        <h2>Próximamente</h2>
+        <div class="grid">
+          <div class="slot"><span class="n">5</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
+          <div class="slot"><span class="n">6</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
+          <div class="slot"><span class="n">7</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
+          <div class="slot"><span class="n">8</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
         </div>
-      </div>
-    </article>
-
-    <article class="band rise" data-reveal id="r6">
-      <h3 class="tab">Rainbow Six</h3>
-      <p class="strip">Cartas de fans · Commander</p>
-      <div class="body">
-        <img src="img/r6.jpg" width="900" height="570" loading="lazy" alt="Tres cartas de Rainbow Six Siege en abanico: Thermite, Six y Rook">
-        <div class="desc">
-          <p>Un mazo de Commander de Rainbow Six Siege, todo cartas de fans, en blanco, azul y rojo. Los atacantes golpean en tu turno y los defensores aparecen en el de los demás. Cien cartas: catorce atacantes, catorce defensores y treinta y seis tierras, con la lista entera y las preguntas.</p>
-          <p class="acts"><a class="btn" href="https://casa-server.tail9d965e.ts.net/r6/">Ver las cartas</a></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="band rise" data-reveal id="lyoko">
-      <h3 class="tab">Código Lyoko</h3>
-      <p class="strip">Cartas de fans · Commander</p>
-      <div class="body">
-        <img src="img/lyoko.jpg" width="900" height="652" loading="lazy" alt="El Sector 5 de Código Lyoko: una esfera azul con bloques flotando alrededor">
-        <div class="desc">
-          <p>Dos mazos de Commander de Código Lyoko, todo cartas de fans. El de Jeremy es verde, blanco y azul: cada tierra que juegas mejora a un guerrero y los de Kadic se virtualizan en Lyoko. Enfrente, el de X.A.N.A. Las cartas reales se juegan como proxy.</p>
-          <p class="acts"><a class="btn" href="https://casa-server.tail9d965e.ts.net/lyoko/">Ver las cartas</a></p>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="carta" id="carta">
-    <div class="sheet rise" data-reveal>
-      <svg class="scallop top" aria-hidden="true" focusable="false"><defs><pattern id="sc" width="28" height="14" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="14" fill="#e6dbc7"/></pattern></defs><rect width="100%" height="14" fill="url(#sc)"/></svg>
-      <h2>La carta</h2>
-      <p class="note">Dónde se abre cada una</p>
-      <div class="device" role="group" aria-label="Tu aparato">
-        <button type="button" data-dev="android" aria-pressed="false">Android</button>
-        <button type="button" data-dev="iphone" aria-pressed="false">iPhone</button>
-        <button type="button" data-dev="ordenador" aria-pressed="false">Ordenador</button>
-      </div>
-
-      <div class="group">
-        <h3>Prórroga</h3>
-        <ul class="items">
-          <li class="item" data-for="android"><a class="what" href="https://casa-server.tail9d965e.ts.net/prorroga.apk">La app de Android</a><span class="where">2,2 MB</span><span class="why">Se instala desde el navegador y te avisa cuando hay versión nueva.</span></li>
-          <li class="item" data-for="iphone"><a class="what" href="https://casa-server.tail9d965e.ts.net/mister">Jugar en Safari</a><span class="where">iPhone</span><span class="why">Compartir y Añadir a pantalla de inicio: queda como una app.</span></li>
-          <li class="item" data-for="android ordenador"><a class="what" href="https://casa-server.tail9d965e.ts.net/mister">Jugar en el navegador</a><span class="where">web</span><span class="why">La misma liga, sin instalar nada.</span></li>
-        </ul>
-      </div>
-
-      <div class="group">
-        <h3>Mazos</h3>
-        <ul class="items">
-          <li class="item" data-for="android ordenador"><a class="what" href="https://casa-server.tail9d965e.ts.net:10000/join">Entrar con tu nombre</a><span class="where">web</span><span class="why">La primera vez, con la invitación que te paso.</span></li>
-          <li class="item" data-for="android"><span class="what">La app de Android</span><span class="where">pídemela</span><span class="why">Lleva la invitación dentro, así que te la mando yo.</span></li>
-          <li class="item" data-for="iphone"><a class="what" href="https://casa-server.tail9d965e.ts.net:10000/join">Entrar en Safari</a><span class="where">iPhone</span><span class="why">Con la invitación; luego Añadir a pantalla de inicio.</span></li>
-        </ul>
-      </div>
-
-      <div class="group">
-        <h3>Las cartas</h3>
-        <ul class="items">
-          <li class="item" data-for="all"><a class="what" href="https://casa-server.tail9d965e.ts.net/r6/">Rainbow Six Siege</a><span class="where">web</span><span class="why">Cien cartas, la lista y las preguntas.</span></li>
-          <li class="item" data-for="all"><a class="what" href="https://casa-server.tail9d965e.ts.net/lyoko/">Código Lyoko</a><span class="where">web</span><span class="why">Los mazos de Jeremy y de X.A.N.A.</span></li>
-        </ul>
-      </div>
-
-      <p class="hours">Gratis y sin anuncios.<br>Abierto mientras el portátil esté encendido.</p>
-      <svg class="scallop bot" aria-hidden="true" focusable="false"><rect width="100%" height="14" fill="url(#sc)"/></svg>
+        <span class="pn">2</span>
+      </section>
     </div>
-  </section>
-</main>
-
-<footer class="back">
-  <div class="back-panel rise" data-reveal>
-    <svg class="scallop top" aria-hidden="true" focusable="false"><rect width="100%" height="14" fill="url(#sc)"/></svg>
-    <div>
-      <p class="signoff">Nos vemos en la jornada</p>
-      <p class="msg">Lo hago en ratos, para jugar con vosotros. Si algo falla o se os ocurre algo, decídmelo por el grupo.</p>
-    </div>
-    <div class="addr">
-      <a class="link" href="https://casa-server.tail9d965e.ts.net/mister">Jugar a Prórroga</a>
-      <a class="link" href="https://casa-server.tail9d965e.ts.net/prorroga.apk">Prórroga para Android</a>
-      <a class="link" href="https://casa-server.tail9d965e.ts.net:10000/join">Entrar en Mazos</a>
-      <span>Cartas: <a class="link" href="https://casa-server.tail9d965e.ts.net/r6/">Rainbow Six</a> y <a class="link" href="https://casa-server.tail9d965e.ts.net/lyoko/">Código Lyoko</a></span>
-    </div>
-    <div class="stamp"><img src="img/sello.jpg" width="360" height="480" loading="lazy" alt="Las manos de los dos jugadores con sus cartas, del mismo cuadro"></div>
-    <p class="imprint">JarvisDev, 2026. Fondo y sello: Paul Cézanne, <i>Los jugadores de cartas</i> (hacia 1894–1895), dominio público, vía <a class="link" href="https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg">Wikimedia Commons</a>. Las cartas de Rainbow Six Siege y Código Lyoko son de fans y sin ánimo de lucro.</p>
   </div>
-</footer>
+
+  <nav class="nav" aria-label="Páginas del álbum">
+    <button type="button" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="pageLabel">Pág. 1 de 2</span>
+    <button type="button" id="next" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+
+  <div class="cta">
+    <a class="a1" href="https://casa-server.tail9d965e.ts.net/mister">Jugar a Prórroga</a>
+    <a class="a2" href="https://casa-server.tail9d965e.ts.net/prorroga.apk">App Android</a>
+  </div>
+  <div class="foot">
+    <p>En iPhone, Prórroga se abre en Safari y se añade a la pantalla de inicio. Mazos pide la invitación que te pasa Jaume.</p>
+    <p>Todo corre en un portátil en casa de Jaume. Las cartas de Rainbow Six Siege y Código Lyoko son de fans, sin ánimo de lucro.</p>
+  </div>
+</div>
 
 <script>
 (function(){
-  var root=document.documentElement; root.classList.add('js');
+  var pages=[].slice.call(document.querySelectorAll('.page')), cur=0, busy=false;
+  var prev=document.getElementById('prev'), next=document.getElementById('next'), label=document.getElementById('pageLabel');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(){ prev.disabled=cur===0; next.disabled=cur===pages.length-1; label.textContent='Pág. '+(cur+1)+' de '+pages.length; }
+  // Forward, the page on top folds back on the spine; backward, the earlier page folds back over.
+  function go(n){
+    if(busy||n<0||n>=pages.length||n===cur) return;
+    var from=pages[cur], to=pages[n], fwd=n>cur, moving=fwd?from:to;
+    busy=true;
+    (fwd?to:from).classList.add('on');
+    moving.classList.add(fwd?'out':'in');
+    setTimeout(function(){
+      moving.classList.remove('out','in');
+      from.classList.remove('on'); to.classList.add('on');
+      cur=n; busy=false; paint();
+    }, reduce?20:720);
+  }
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){ go(cur+1); });
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
 
-  // Each part of a section rises after the one before it.
-  document.querySelectorAll('[data-reveal]').forEach(function(sec){
-    var parts=sec.querySelectorAll('h2,h3:not(.tab),p,img,.device,.item');
-    parts.forEach(function(el,i){ if(!el.classList.contains('rise')){ el.classList.add('rise'); el.style.setProperty('--d',Math.min(i,8)*75+'ms'); } });
+  // A sideways swipe across the album turns the page; the swipe must not also open the cromo under the finger.
+  var book=document.getElementById('book'), sx=null, sy=0, swiped=false;
+  book.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; swiped=false; });
+  book.addEventListener('pointerup',function(e){
+    if(sx===null) return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){ swiped=true; go(dx<0?cur+1:cur-1); }
   });
-  var show=function(el){ el.classList.add('in'); el.querySelectorAll('.rise').forEach(function(c){ c.classList.add('in'); }); };
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'});
-    document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
-  } else document.querySelectorAll('[data-reveal]').forEach(show);
 
-  // La carta shows only the way in for the visitor's own device.
-  var ua=navigator.userAgent;
-  var guess=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iphone':/Android/.test(ua)?'android':'ordenador';
-  var saved=null; try{ saved=localStorage.getItem('jd:device'); }catch(e){}
-  var buttons=document.querySelectorAll('.device button');
-  function setDevice(d){
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.dev===d?'true':'false'); });
-    document.querySelectorAll('.item').forEach(function(it){
-      var f=it.dataset.for.split(' ');
-      it.hidden=!(f.indexOf('all')>-1||f.indexOf(d)>-1);
+  // A phone has no hover: holding a cromo plays it for as long as the finger stays, a quick tap opens it.
+  [].forEach.call(document.querySelectorAll('.cromo'),function(c){
+    var t0=0, held=false, moved=false, x0=0, y0=0;
+    c.addEventListener('pointerdown',function(e){
+      held=false; moved=false;
+      if(e.pointerType==='mouse') return;
+      t0=Date.now(); x0=e.clientX; y0=e.clientY; c.classList.add('play');
     });
-  }
-  // Only a choice the visitor made is remembered; a guess is made again on every visit.
-  buttons.forEach(function(b){ b.addEventListener('click',function(){ setDevice(b.dataset.dev); try{ localStorage.setItem('jd:device',b.dataset.dev); }catch(e){} }); });
-  setDevice(saved||guess);
-
-  // The painting drifts a little slower than the page.
-  if(!reduce){
-    var pic=document.getElementById('pic'), hero=pic.parentNode;
-    window.addEventListener('scroll',function(){
-      var y=window.scrollY; if(y>hero.offsetHeight) return;
-      pic.style.translate='0 '+(y*0.25)+'px';
-    },{passive:true});
-  }
+    c.addEventListener('pointermove',function(e){ if(t0&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)) moved=true; });
+    function stop(){ if(!t0) return; held=Date.now()-t0>350; t0=0; c.classList.remove('play'); }
+    c.addEventListener('pointerup',stop);
+    c.addEventListener('pointercancel',function(){ stop(); held=true; });
+    c.addEventListener('click',function(e){ if(held||moved||swiped){ e.preventDefault(); held=false; moved=false; swiped=false; } });
+    c.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  });
+  paint();
 })();
 </script>
 </body>
