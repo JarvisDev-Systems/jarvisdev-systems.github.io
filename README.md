@@ -1,7 +1,7 @@
 # jarvisdev-systems.github.io
 
 Jaume's public hub: one static page (`index.html`, no build) shaped like a sticker album, plus short redirect pages
-(`prorroga/`, `prorroga/descargar/`, `r6/`, `lyoko/`, and `casa/` for La Casa, which Jaume's parents use) that forward to the home server's Tailscale Funnel
+(`prorroga/`, `prorroga/descargar/`, `r6/`, `lyoko/`, `casa/`) that forward to the home server's Tailscale Funnel
 (`https://casa-server.tail9d965e.ts.net`).
 
 ## What is on it, and what is not
