@@ -6,7 +6,7 @@ Jaume's public hub: one static page (`index.html`, no build) shaped like a stick
 
 ## What is on it, and what is not
 
-Four cromos only, decided by Jaume on 2026-12-25: **Prórroga** (`/mister`, APK at `/prorroga.apk`), **Mazos**
+Four cards only, decided by Jaume on 2026-12-25: **Prórroga** (`/mister`, APK at `/prorroga.apk`), **Mazos**
 (`:10000/join`), **Rainbow Six** cards (`/r6/`) and **Código Lyoko** cards (`/lyoko/`). Page 2 holds empty slots for
 what comes next.
 
@@ -18,16 +18,19 @@ paths, private apps) out of the page and out of this file.
 - **Colours** are the tokens on the first line of the stylesheet (`:root{...}`). The palette is black and gold,
   picked by Jaume from four. Change it there and nowhere else.
 - **Pages** are stacked `.page` sections; `go(n)` in the script turns them (arrows, swipe, keyboard). Four `.slot`s
-  a page.
-- **Each cromo plays only while it is hovered, focused or held.** Everything on a stage (`.st`) reads
+  a page. Internally a card is still `.cromo`.
+- **Each card plays only while it is hovered, focused or held.** Everything on a stage (`.st`) reads
   `animation-play-state` from `--ps`, which is `paused` until then. On a phone a hold plays it and a quick tap opens
   it. Every loop must end on its first frame: check it by seeking the animations (`document.getAnimations()`, set
   `currentTime` just before and just after the end of a cycle and compare `transform` and `opacity`), not by watching.
   The holo sheen on Prórroga is the one exception: it jumps, but it is out of view at both ends.
-- **Sticking in** (`.page.stick`): on load, and on the page turned to, each cromo comes in lifted, is pressed into its
-  slot and catches a glint. It uses `fill-mode: backwards` and ends on the resting tilt, so hover keeps working.
-  Right-hand cromos come in from the inside so nothing hangs off a phone screen.
-- **Prórroga's cromo** is a made-up Barça v Madrid (12 s): Pedri, Raphinha, Olmo, Yamal and Joan García against
+- **A binder of cards, not stickers** (Jaume 2026-12-25). Each `.slot` is a clear pocket open on its outer side
+  (`--from`: -1 left, 1 right; on desktop the two left pockets open left, the two right ones right). The film
+  (`.slot::after`) lies over the card; hovered, the card slides part way out towards the open side and comes up over it.
+- **Putting a card in** (`.page.stick`): on load, and on the page turned to, each card comes in from its pocket's open
+  side (the page clips it, so it appears from the album's edge), slides in, settles, and the light runs over the film.
+  It uses `fill-mode: backwards` and ends on the resting tilt, so hover keeps working.
+- **Prórroga's card** is a made-up Barça v Madrid (12 s): Pedri, Raphinha, Olmo, Yamal and Joan García against
   Bellingham, Mbappé, Valverde, Vinícius and Courtois. Positions are `translate(x%, y%)` of the pitch, one
   `@keyframes` per player.
 

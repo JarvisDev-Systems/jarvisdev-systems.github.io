@@ -33,7 +33,7 @@ a{color:inherit}
 .pages{display:grid}
 .page{grid-area:1/1;visibility:hidden;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   color:var(--ptext);background:repeating-linear-gradient(135deg,var(--stripe) 0 14px,transparent 14px 28px),var(--page);
-  border-radius:4px 10px 10px 4px;padding:14px 12px 12px;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.55)}
+  border-radius:4px 10px 10px 4px;padding:14px 12px 12px;overflow:hidden;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.55)}
 .page.on{visibility:visible}
 .page.out{visibility:visible;z-index:2;animation:turnOut .7s cubic-bezier(.45,.05,.3,1) forwards}
 .page.in{visibility:visible;z-index:2;animation:turnIn .7s cubic-bezier(.45,.05,.3,1) forwards}
@@ -43,37 +43,43 @@ a{color:inherit}
 .page .pn{display:block;text-align:right;margin-top:10px;font:400 18px Anton;color:var(--pfaint)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
 
-.slot{position:relative;border:2px dashed var(--pfaint);border-radius:10px;aspect-ratio:5/7.2}
-.slot .n{position:absolute;top:8px;left:10px;font:400 22px Anton;color:var(--pfaint)}
+/* A binder page: each slot is a clear plastic pocket, open on its outer side (--from: -1 left, 1 right). The film
+   sits over the card; the lip marks the open side. */
+.slot{--from:-1;position:relative;border-radius:8px;aspect-ratio:5/7.2;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(241,230,200,.13)}
+.grid .slot:nth-child(even){--from:1}
+.slot::after{content:"";position:absolute;inset:0;z-index:7;border-radius:8px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.025) 28%,transparent 44%,rgba(255,255,255,.05) 78%,transparent 100%),
+    linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%) -60% 0/250% 100% no-repeat;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.slot::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:5px;z-index:8;pointer-events:none;border-radius:8px 0 0 8px;background:rgba(255,255,255,.13)}
+.grid .slot:nth-child(even)::before{left:auto;right:0;border-radius:0 8px 8px 0}
+.slot .n{position:absolute;top:8px;left:12px;font:400 22px Anton;color:var(--pfaint)}
 .slot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 13px Archivo;color:var(--pfaint);padding:0 10px}
 .slot .empty b{display:block;font:400 54px/1 Anton;opacity:.6}
 
-/* A cromo: a sticker with its number, a stage that comes alive while it is hovered or held, and its band. */
-.cromo{position:absolute;inset:-3px;display:flex;flex-direction:column;background:var(--cromo);border-radius:9px;padding:6px;text-decoration:none;color:var(--ink);
-  transform:rotate(var(--r));box-shadow:0 7px 16px rgba(0,0,25,.38);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
+/* A card: its number, a stage that comes alive while it is hovered or held, and its band. Hovered, it slides part way
+   out of its pocket towards the open side and comes up over the film. */
+.cromo{position:absolute;inset:4px;display:flex;flex-direction:column;background:var(--cromo);border-radius:7px;padding:6px;text-decoration:none;color:var(--ink);
+  transform:rotate(var(--r));box-shadow:0 2px 6px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
-.cromo:hover,.cromo.play,.cromo:focus-visible{transform:rotate(0) scale(1.04);box-shadow:0 12px 26px rgba(0,0,25,.5);z-index:3}
-.cromo:active{transform:rotate(0) scale(1.01)}
+.cromo:hover,.cromo.play,.cromo:focus-visible{transform:translateX(calc(var(--from) * 5%)) translateY(-1%) scale(1.03);box-shadow:0 12px 24px rgba(0,0,0,.6);z-index:9}
+.cromo:active{transform:translateX(calc(var(--from) * 3%)) scale(1.01)}
 
-/* Sticking a cromo in: it comes in lifted off the sheet, is pressed into its slot with a little squash, and a glint
-   runs over it as the air is pushed out. It ends exactly on the cromo's resting tilt, so nothing jumps afterwards. */
-.page.stick .cromo{animation:stick .8s cubic-bezier(.2,.7,.25,1) backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s))}
-.page.stick .cromo::after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;z-index:5;opacity:0;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%) 0 0/250% 100% no-repeat;
-  animation:glint .55s ease-out backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s) + .5s)}
-.page.stick .slot:nth-child(2) .cromo{--dl:.16s}
-/* The right-hand cromos come in from the inside, so none of them hangs off the screen on the way. */
-.page.stick .slot:nth-child(even) .cromo{--sx:-22%;--sr:-12deg}
-.page.stick .slot:nth-child(3) .cromo{--dl:.32s}
-.page.stick .slot:nth-child(4) .cromo{--dl:.48s}
-@keyframes stick{
-  0%{opacity:0;transform:translate(var(--sx,22%),26%) rotate(calc(var(--r) + var(--sr,12deg))) scale(1.22);box-shadow:0 34px 40px rgba(0,0,0,.55);z-index:6}
-  12%{opacity:1}
-  55%{transform:translate(calc(var(--sx,22%) / 11),-3%) rotate(calc(var(--r) + var(--sr,12deg) / 4)) scale(1.1);box-shadow:0 22px 30px rgba(0,0,0,.5);z-index:6}
-  74%{transform:translate(0,0) rotate(var(--r)) scale(.96);box-shadow:0 2px 4px rgba(0,0,25,.5);z-index:6}
-  88%{transform:translate(0,0) rotate(var(--r)) scale(1.015)}
-  100%{opacity:1;transform:translate(0,0) rotate(var(--r)) scale(1);box-shadow:0 7px 16px rgba(0,0,25,.38)}}
-@keyframes glint{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+/* Putting a card in: it comes in from the open side, held a little crooked, slides into the pocket, settles a hair past
+   home and back, and the light runs across the film. It ends on its resting tilt, so nothing jumps afterwards. The page
+   clips it, so on the way in it appears from the album's edge. */
+.page.stick .cromo{animation:slidein .85s cubic-bezier(.25,.75,.3,1) backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s))}
+.page.stick .slot::after{animation:film .6s ease-out backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s) + .6s)}
+.page.stick .slot:nth-child(2){--dl:.18s}
+.page.stick .slot:nth-child(3){--dl:.36s}
+.page.stick .slot:nth-child(4){--dl:.54s}
+@keyframes slidein{
+  0%{opacity:0;transform:translateX(calc(var(--from) * 118%)) translateY(-3%) rotate(calc(var(--from) * 5deg));box-shadow:0 18px 26px rgba(0,0,0,.55)}
+  14%{opacity:1}
+  62%{transform:translateX(calc(var(--from) * 22%)) translateY(-1%) rotate(calc(var(--from) * 1deg));box-shadow:0 8px 14px rgba(0,0,0,.5)}
+  84%{transform:translateX(calc(var(--from) * -1.5%)) translateY(0) rotate(var(--r))}
+  100%{opacity:1;transform:translateX(0) translateY(0) rotate(var(--r));box-shadow:0 2px 6px rgba(0,0,0,.45)}}
+@keyframes film{0%{background-position:0 0,160% 0}100%{background-position:0 0,-60% 0}}
 .num{position:absolute;top:10px;left:10px;z-index:4;width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--tagink);font:400 17px/30px Anton;text-align:center}
 .st{--ps:paused;position:relative;flex:1;border-radius:5px;overflow:hidden;background:#000;isolation:isolate}
 .cromo:hover .st,.cromo.play .st,.cromo:focus-visible .st{--ps:running}
@@ -90,7 +96,7 @@ a{color:inherit}
 .m.fcb > i{border:2px solid #a50044;box-shadow:0 0 0 1.5px #004d98}
 .m.rma > i{border:2px solid #fff;box-shadow:0 0 0 1.5px #c9a227}
 .m.ball > i{width:6.5%;border:0;overflow:visible;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
-/* The match tag runs up the left touchline: the corners belong to the keepers and the cromo number. */
+/* The match tag runs up the left touchline: the corners belong to the keepers and the card number. */
 .live{position:absolute;top:50%;left:3px;z-index:3;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);background:var(--ink);color:#fff;font:800 9px/1 Archivo;letter-spacing:.04em;padding:14px 4px 6px;border-radius:2px}
 .live::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ff3b5c;animation:blink 1s steps(2,jump-none) infinite}
 @keyframes blink{0%{opacity:1}100%{opacity:.15}}
@@ -156,7 +162,7 @@ a{color:inherit}
   97%{transform:rotate(-28deg) translateY(4%) scale(.96);z-index:0;opacity:0}
   100%{transform:rotate(-20deg) translateY(0) scale(1);z-index:1;opacity:1}}
 
-/* Everything on a stage waits on its first frame until its cromo is hovered, focused or held. */
+/* Everything on a stage waits on its first frame until its card is hovered, focused or held. */
 .st *,.st *::before,.st *::after{animation-play-state:var(--ps)!important}
 
 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
@@ -179,15 +185,17 @@ a{color:inherit}
   .wrap{width:min(1080px,100%);padding:36px 24px 48px}
   .page{padding:20px 22px 16px}
   .grid{grid-template-columns:repeat(4,1fr);gap:22px}
+  .grid .slot:nth-child(2){--from:-1}.grid .slot:nth-child(3){--from:1}
+  .grid .slot:nth-child(2)::before{left:0;right:auto;border-radius:8px 0 0 8px}.grid .slot:nth-child(3)::before{left:auto;right:0;border-radius:0 8px 8px 0}
   .cta{max-width:520px}
 }
-@media (prefers-reduced-motion:reduce){.page.out,.page.in{animation-duration:.01s}.cromo{transition:none}.page.stick .cromo,.page.stick .cromo::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.page.out,.page.in{animation-duration:.01s}.cromo{transition:none}.page.stick .cromo,.page.stick .slot::after{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast"><h1>Álbum<br>JarvisDev</h1><span class="yr">2026-27</span></header>
-  <p class="count">4 de 8 cromos</p>
+  <p class="count">4 de 8 cartas</p>
 
   <div class="book" id="book">
     <div class="pages">
@@ -195,7 +203,7 @@ a{color:inherit}
         <h2>Juegos y cartas</h2>
         <div class="grid">
           <div class="slot"><span class="n">1</span>
-            <a class="cromo" style="--r:-2deg" href="https://casa-server.tail9d965e.ts.net/mister" aria-label="Prórroga, la liga de LaLiga entre amigos: jugar">
+            <a class="cromo" style="--r:-.6deg" href="https://casa-server.tail9d965e.ts.net/mister" aria-label="Prórroga, la liga de LaLiga entre amigos: jugar">
               <span class="num">1</span>
               <span class="st pitch" aria-hidden="true">
                 <svg class="lines" viewBox="0 0 100 125" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".9">
@@ -223,7 +231,7 @@ a{color:inherit}
           </div>
 
           <div class="slot"><span class="n">2</span>
-            <a class="cromo" style="--r:1.5deg" href="https://casa-server.tail9d965e.ts.net:10000/join" aria-label="Mazos, tus mazos de Magic: entrar">
+            <a class="cromo" style="--r:.5deg" href="https://casa-server.tail9d965e.ts.net:10000/join" aria-label="Mazos, tus mazos de Magic: entrar">
               <span class="num">2</span>
               <span class="st felt" aria-hidden="true">
                 <img class="bg" src="img/cromos/mazos-fondo.jpg" alt="">
@@ -234,7 +242,7 @@ a{color:inherit}
           </div>
 
           <div class="slot"><span class="n">3</span>
-            <a class="cromo" style="--r:2deg" href="https://casa-server.tail9d965e.ts.net/r6/" aria-label="Rainbow Six Siege, cartas de fans: ver el mazo">
+            <a class="cromo" style="--r:.7deg" href="https://casa-server.tail9d965e.ts.net/r6/" aria-label="Rainbow Six Siege, cartas de fans: ver el mazo">
               <span class="num">3</span>
               <span class="st r6bg" aria-hidden="true">
                 <span class="fan"><img src="img/cromos/r6-ash.jpg" alt=""><img src="img/cromos/r6-doc.jpg" alt=""><img src="img/cromos/r6-clutch.jpg" alt=""><img src="img/cromos/r6-echo.jpg" alt=""><img src="img/cromos/r6-hibana.jpg" alt=""></span>
@@ -244,7 +252,7 @@ a{color:inherit}
           </div>
 
           <div class="slot"><span class="n">4</span>
-            <a class="cromo" style="--r:-1.5deg" href="https://casa-server.tail9d965e.ts.net/lyoko/" aria-label="Código Lyoko, cartas de fans: ver los mazos">
+            <a class="cromo" style="--r:-.4deg" href="https://casa-server.tail9d965e.ts.net/lyoko/" aria-label="Código Lyoko, cartas de fans: ver los mazos">
               <span class="num">4</span>
               <span class="st lybg" aria-hidden="true">
                 <img class="bg" src="img/cromos/lyoko-fondo.jpg" alt="">
@@ -260,10 +268,10 @@ a{color:inherit}
       <section class="page" aria-label="Página 2">
         <h2>Próximamente</h2>
         <div class="grid">
-          <div class="slot"><span class="n">5</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
-          <div class="slot"><span class="n">6</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
-          <div class="slot"><span class="n">7</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
-          <div class="slot"><span class="n">8</span><span class="empty"><span><b>?</b>Próximo cromo</span></span></div>
+          <div class="slot"><span class="n">5</span><span class="empty"><span><b>?</b>Próxima carta</span></span></div>
+          <div class="slot"><span class="n">6</span><span class="empty"><span><b>?</b>Próxima carta</span></span></div>
+          <div class="slot"><span class="n">7</span><span class="empty"><span><b>?</b>Próxima carta</span></span></div>
+          <div class="slot"><span class="n">8</span><span class="empty"><span><b>?</b>Próxima carta</span></span></div>
         </div>
         <span class="pn">2</span>
       </section>
@@ -293,7 +301,7 @@ a{color:inherit}
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paint(){ prev.disabled=cur===0; next.disabled=cur===pages.length-1; label.textContent='Pág. '+(cur+1)+' de '+pages.length; }
   // Forward, the page on top folds back on the spine; backward, the earlier page folds back over.
-  // Sticks a page's cromos in again: drop the class, force a style flush so the animation restarts, add it back.
+  // Puts a page's cards in again: drop the class, force a style flush so the animation restarts, add it back.
   function stick(pg,d0){ pg.classList.remove('stick'); pg.style.setProperty('--d0',d0); void pg.offsetWidth; pg.classList.add('stick'); }
   function go(n){
     if(busy||n<0||n>=pages.length||n===cur) return;
@@ -312,7 +320,7 @@ a{color:inherit}
   next.addEventListener('click',function(){ go(cur+1); });
   document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
 
-  // A sideways swipe across the album turns the page; the swipe must not also open the cromo under the finger.
+  // A sideways swipe across the album turns the page; the swipe must not also open the card under the finger.
   var book=document.getElementById('book'), sx=null, sy=0, swiped=false;
   book.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; swiped=false; });
   book.addEventListener('pointerup',function(e){
@@ -320,7 +328,7 @@ a{color:inherit}
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){ swiped=true; go(dx<0?cur+1:cur-1); }
   });
 
-  // A phone has no hover: holding a cromo plays it for as long as the finger stays, a quick tap opens it.
+  // A phone has no hover: holding a card plays it for as long as the finger stays, a quick tap opens it.
   [].forEach.call(document.querySelectorAll('.cromo'),function(c){
     var t0=0, held=false, moved=false, x0=0, y0=0;
     c.addEventListener('pointerdown',function(e){
