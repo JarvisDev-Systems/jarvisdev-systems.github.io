@@ -6,7 +6,8 @@ Jaume's public hub: one static page (`index.html`, no build) shaped like a stick
 
 ## What is on it, and what is not
 
-Four cards only, decided by Jaume on 2026-12-25: **Prórroga** (`/mister`, APK at `/prorroga.apk`), **Mazos**
+Four cards only, decided by Jaume on 2026-12-25 (no buttons or notes under the album since then; the cards are
+the links): **Prórroga** (`/mister`, APK at `/prorroga.apk`), **Mazos**
 (`:10000/join`), **Rainbow Six** cards (`/r6/`) and **Código Lyoko** cards (`/lyoko/`). Page 2 holds empty slots for
 what comes next.
 
@@ -34,11 +35,11 @@ paths, private apps) out of the page and out of this file.
   Bellingham, Mbappé, Valverde, Vinícius and Courtois. Positions are `translate(x%, y%)` of the pitch, one
   `@keyframes` per player.
 
-- **Mazos** is ten card backs, each with its own keyframes (`sh0`...`sh9`, 8 s): cut in two, riffled back a card
-  from each hand at a time, squared and tapped, spread into a fan with a wave along it, closed, and the top card
-  flicked into a spin and caught. Even levels sit in the left hand and odd in the right, so the riffle lands every card
-  back on its own level and nothing reorders at the loop. The keyframes were written by a small script; to change the
-  shuffle, change them all together and check the loop again.
+- **Mazos** is sixteen card backs, each with its own keyframes (`sh0`...`sh15`, 9 s): into the left hand, sprung
+  across to the right one card at a time in an arc, squared, opened into a full wheel that spins and closes, and the
+  top half loops over the deck and lands back on top. The wheel and the loop end on whole turns, so the last frame is
+  the first. The keyframes are written by a script (Jaume, 2026-12-25, after the first riffle: "shuffle animations are
+  shit"); to change the shuffle, change them all together and check the loop again.
 - **R6 and Lyoko** are a carousel (`car`, 10 s, five cards, 2 s each): the next card waits on the right, comes to the
   middle and leaves on the left; the dots under it say which is showing. A card's number fades while it plays.
 
