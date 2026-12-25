@@ -18,7 +18,7 @@
   --tag:#d8b45a;--tagink:#111;--btn2:#f1e6c8;--btn2ink:#111;--band:#111;--bandink:#d8b45a;--cromo:#f4ecd8;--ink:#0b1a55}
 *{box-sizing:border-box}
 html{background:var(--table)}
-body{margin:0;color:var(--tstrong);font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;color:var(--tstrong);font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--tag);outline-offset:3px}
 
@@ -54,6 +54,26 @@ a{color:inherit}
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .cromo:hover,.cromo.play,.cromo:focus-visible{transform:rotate(0) scale(1.04);box-shadow:0 12px 26px rgba(0,0,25,.5);z-index:3}
 .cromo:active{transform:rotate(0) scale(1.01)}
+
+/* Sticking a cromo in: it comes in lifted off the sheet, is pressed into its slot with a little squash, and a glint
+   runs over it as the air is pushed out. It ends exactly on the cromo's resting tilt, so nothing jumps afterwards. */
+.page.stick .cromo{animation:stick .8s cubic-bezier(.2,.7,.25,1) backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s))}
+.page.stick .cromo::after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;z-index:5;opacity:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%) 0 0/250% 100% no-repeat;
+  animation:glint .55s ease-out backwards;animation-delay:calc(var(--d0,.15s) + var(--dl,0s) + .5s)}
+.page.stick .slot:nth-child(2) .cromo{--dl:.16s}
+/* The right-hand cromos come in from the inside, so none of them hangs off the screen on the way. */
+.page.stick .slot:nth-child(even) .cromo{--sx:-22%;--sr:-12deg}
+.page.stick .slot:nth-child(3) .cromo{--dl:.32s}
+.page.stick .slot:nth-child(4) .cromo{--dl:.48s}
+@keyframes stick{
+  0%{opacity:0;transform:translate(var(--sx,22%),26%) rotate(calc(var(--r) + var(--sr,12deg))) scale(1.22);box-shadow:0 34px 40px rgba(0,0,0,.55);z-index:6}
+  12%{opacity:1}
+  55%{transform:translate(calc(var(--sx,22%) / 11),-3%) rotate(calc(var(--r) + var(--sr,12deg) / 4)) scale(1.1);box-shadow:0 22px 30px rgba(0,0,0,.5);z-index:6}
+  74%{transform:translate(0,0) rotate(var(--r)) scale(.96);box-shadow:0 2px 4px rgba(0,0,25,.5);z-index:6}
+  88%{transform:translate(0,0) rotate(var(--r)) scale(1.015)}
+  100%{opacity:1;transform:translate(0,0) rotate(var(--r)) scale(1);box-shadow:0 7px 16px rgba(0,0,25,.38)}}
+@keyframes glint{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
 .num{position:absolute;top:10px;left:10px;z-index:4;width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--tagink);font:400 17px/30px Anton;text-align:center}
 .st{--ps:paused;position:relative;flex:1;border-radius:5px;overflow:hidden;background:#000;isolation:isolate}
 .cromo:hover .st,.cromo.play .st,.cromo:focus-visible .st{--ps:running}
@@ -64,36 +84,41 @@ a{color:inherit}
 /* 1. Prórroga: a made-up match on a loop; every player and the ball end where they start. */
 .pitch{background:repeating-linear-gradient(180deg,#213f84 0 12.5%,#1c376f 12.5% 25%)}
 .pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
-.m{position:absolute;inset:0;animation:8s ease-in-out infinite}
-.m > i{position:absolute;left:0;top:0;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}
-.m.r > i{background:#d7263d}
-.m.b > i{background:#1e6fe6}
-.m.k > i{width:12%;border-color:#ffd400}
-.m.ball > i{width:6.5%;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
-.live{position:absolute;top:6px;right:6px;z-index:3;background:var(--ink);color:#fff;font:800 9px/1 Archivo;padding:4px 6px 4px 14px;border-radius:2px}
-.live::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#ff3b5c;animation:blink 1s steps(2,jump-none) infinite}
+.m{position:absolute;inset:0;animation:12s ease-in-out infinite}
+.m > i{position:absolute;left:0;top:0;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);overflow:hidden;background:#fff}
+.m > i img{display:block;width:100%;height:100%;object-fit:cover}
+.m.fcb > i{border:2px solid #a50044;box-shadow:0 0 0 1.5px #004d98}
+.m.rma > i{border:2px solid #fff;box-shadow:0 0 0 1.5px #c9a227}
+.m.ball > i{width:6.5%;border:0;overflow:visible;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+/* The match tag runs up the left touchline: the corners belong to the keepers and the cromo number. */
+.live{position:absolute;top:50%;left:3px;z-index:3;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);background:var(--ink);color:#fff;font:800 9px/1 Archivo;letter-spacing:.04em;padding:14px 4px 6px;border-radius:2px}
+.live::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ff3b5c;animation:blink 1s steps(2,jump-none) infinite}
 @keyframes blink{0%{opacity:1}100%{opacity:.15}}
-.gol{position:absolute;left:50%;top:36%;z-index:3;font:400 clamp(28px,9vw,44px)/1 Anton;color:#ffd400;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;opacity:0;
-  transform:translate(-50%,-50%) rotate(-8deg);animation:gol 8s linear infinite}
-@keyframes gol{0%,36%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}39%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.18)}42%,54%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}57%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
-.flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;animation:flash 8s linear infinite}
-@keyframes flash{0%,36%{opacity:0}37%{opacity:.35}41%,100%{opacity:0}}
+.gol{position:absolute;left:50%;top:var(--gy);z-index:3;text-align:center;font:400 clamp(28px,9vw,44px)/.95 Anton;color:#ffd400;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;opacity:0;
+  transform:translate(-50%,-50%) rotate(-8deg) scale(.4);animation:12s linear infinite}
+.gol small{display:block;font-size:.42em;letter-spacing:.04em;color:#fff}
+.gol.g1{--gy:30%;animation-name:gol1}.gol.g2{--gy:66%;animation-name:gol2}
+@keyframes gol1{0%,28.5%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}30.5%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.18)}32%,40%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}42%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+@keyframes gol2{0%,74.5%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}76.5%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.18)}78%,86%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}88%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;animation:flash 12s linear infinite}
+@keyframes flash{0%,28.8%{opacity:0}29.4%{opacity:.35}32%,74.8%{opacity:0}75.4%{opacity:.35}78%,100%{opacity:0}}
 .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .sheen::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.38) 48%,rgba(255,140,220,.22) 52%,rgba(120,240,255,.22) 56%,transparent 64%);transform:translateX(-70%);animation:sheen 4s linear infinite;mix-blend-mode:screen}
 @keyframes sheen{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
 
-/* Red builds up left, right, centre and scores at the top; blue kicks off and loses it back at the centre. */
-@keyframes ball{0%{transform:translate(50%,52%)}10%{transform:translate(26%,42%)}20%{transform:translate(72%,36%)}30%{transform:translate(46%,22%)}36%{transform:translate(53%,2%);opacity:1}55%{transform:translate(53%,2%);opacity:1}56%{transform:translate(53%,2%);opacity:0}58%{transform:translate(50%,50%);opacity:0}60%{transform:translate(50%,50%);opacity:1}70%{transform:translate(30%,62%)}80%{transform:translate(65%,68%)}100%{transform:translate(50%,52%)}}
-@keyframes r1{0%{transform:translate(50%,56%)}20%{transform:translate(50%,46%)}36%{transform:translate(54%,30%)}55%{transform:translate(50%,40%)}62%{transform:translate(52%,58%)}100%{transform:translate(50%,56%)}}
-@keyframes r2{0%{transform:translate(27%,47%)}10%{transform:translate(25%,44%)}30%{transform:translate(28%,27%)}50%{transform:translate(31%,31%)}80%{transform:translate(28%,48%)}100%{transform:translate(27%,47%)}}
-@keyframes r3{0%{transform:translate(72%,44%)}20%{transform:translate(73%,38%)}36%{transform:translate(65%,17%)}60%{transform:translate(70%,37%)}100%{transform:translate(72%,44%)}}
-@keyframes r4{0%{transform:translate(44%,31%)}30%{transform:translate(45%,24%)}36%{transform:translate(49%,15%)}50%{transform:translate(44%,23%)}75%{transform:translate(42%,36%)}100%{transform:translate(44%,31%)}}
-@keyframes rk{0%{transform:translate(50%,93%)}70%{transform:translate(40%,92%)}80%{transform:translate(61%,92%)}100%{transform:translate(50%,93%)}}
-@keyframes bk{0%{transform:translate(50%,7%)}30%{transform:translate(55%,7%)}36%{transform:translate(39%,6%)}45%{transform:translate(44%,7%)}100%{transform:translate(50%,7%)}}
-@keyframes b1{0%{transform:translate(38%,25%)}30%{transform:translate(42%,23%)}40%{transform:translate(47%,19%)}58%{transform:translate(50%,46%)}72%{transform:translate(40%,56%)}100%{transform:translate(38%,25%)}}
-@keyframes b2{0%{transform:translate(64%,21%)}20%{transform:translate(69%,29%)}36%{transform:translate(58%,11%)}60%{transform:translate(62%,42%)}100%{transform:translate(64%,21%)}}
-@keyframes b3{0%{transform:translate(28%,60%)}60%{transform:translate(31%,57%)}70%{transform:translate(30%,65%)}80%{transform:translate(34%,71%)}100%{transform:translate(28%,60%)}}
-@keyframes b4{0%{transform:translate(68%,63%)}60%{transform:translate(67%,61%)}80%{transform:translate(65%,71%)}90%{transform:translate(62%,66%)}100%{transform:translate(68%,63%)}}
+/* Barça builds up from Pedri through Raphinha and Olmo, Yamal scores at the top; Madrid kicks off, Bellingham to
+   Valverde, Vinícius, Mbappé scores at the bottom; everyone walks back to where the loop began. */
+@keyframes ball{0%{transform:translate(50%,52%)}8%{transform:translate(26%,42%)}16%{transform:translate(72%,36%)}24%{transform:translate(46%,22%)}29%{transform:translate(54%,2%);opacity:1}41%{transform:translate(54%,2%);opacity:1}42%{transform:translate(54%,2%);opacity:0}44%{transform:translate(50%,50%);opacity:0}46%{transform:translate(50%,50%);opacity:1}54%{transform:translate(30%,62%)}62%{transform:translate(67%,68%)}70%{transform:translate(48%,80%)}75%{transform:translate(46%,98%);opacity:1}87%{transform:translate(46%,98%);opacity:1}88%{transform:translate(46%,98%);opacity:0}96%{transform:translate(50%,52%);opacity:0}100%{transform:translate(50%,52%);opacity:1}}
+@keyframes r1{0%{transform:translate(50%,58%)}8%{transform:translate(50%,49%)}24%{transform:translate(52%,34%)}29%{transform:translate(54%,28%)}41%{transform:translate(50%,36%)}46%{transform:translate(53%,55%)}60%{transform:translate(46%,64%)}75%{transform:translate(47%,74%)}87%{transform:translate(49%,67%)}100%{transform:translate(50%,58%)}}
+@keyframes r2{0%{transform:translate(24%,46%)}8%{transform:translate(25%,45%)}20%{transform:translate(27%,31%)}29%{transform:translate(31%,22%)}41%{transform:translate(31%,32%)}54%{transform:translate(27%,52%)}75%{transform:translate(31%,62%)}100%{transform:translate(24%,46%)}}
+@keyframes r3{0%{transform:translate(76%,44%)}16%{transform:translate(73%,39%)}29%{transform:translate(65%,18%)}44%{transform:translate(70%,40%)}70%{transform:translate(65%,60%)}100%{transform:translate(76%,44%)}}
+@keyframes r4{0%{transform:translate(50%,34%)}24%{transform:translate(46%,25%)}29%{transform:translate(50%,15%)}41%{transform:translate(45%,23%)}60%{transform:translate(40%,42%)}100%{transform:translate(50%,34%)}}
+@keyframes rk{0%{transform:translate(50%,93%)}66%{transform:translate(50%,93%)}70%{transform:translate(44%,92%)}75%{transform:translate(62%,92%)}87%{transform:translate(57%,93%)}100%{transform:translate(50%,93%)}}
+@keyframes b1{0%{transform:translate(30%,26%)}24%{transform:translate(42%,23%)}29%{transform:translate(46%,19%)}41%{transform:translate(47%,30%)}46%{transform:translate(50%,45%)}54%{transform:translate(44%,56%)}70%{transform:translate(42%,70%)}87%{transform:translate(43%,64%)}100%{transform:translate(30%,26%)}}
+@keyframes b2{0%{transform:translate(68%,22%)}16%{transform:translate(69%,29%)}29%{transform:translate(58%,11%)}46%{transform:translate(58%,44%)}62%{transform:translate(53%,70%)}70%{transform:translate(49%,79%)}75%{transform:translate(47%,85%)}87%{transform:translate(53%,74%)}100%{transform:translate(68%,22%)}}
+@keyframes b3{0%{transform:translate(26%,64%)}46%{transform:translate(31%,57%)}54%{transform:translate(30%,63%)}62%{transform:translate(33%,69%)}75%{transform:translate(36%,80%)}87%{transform:translate(34%,72%)}100%{transform:translate(26%,64%)}}
+@keyframes b4{0%{transform:translate(72%,64%)}54%{transform:translate(67%,61%)}62%{transform:translate(68%,69%)}70%{transform:translate(64%,76%)}75%{transform:translate(66%,83%)}87%{transform:translate(64%,74%)}100%{transform:translate(72%,64%)}}
+@keyframes bk{0%{transform:translate(50%,7%)}24%{transform:translate(55%,7%)}29%{transform:translate(39%,6%)}38%{transform:translate(44%,7%)}100%{transform:translate(50%,7%)}}
 
 /* 2. Mazos: the top card is cut off and slid under the deck, one card a second, for ever. */
 .felt > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.2)}
@@ -156,7 +181,7 @@ a{color:inherit}
   .grid{grid-template-columns:repeat(4,1fr);gap:22px}
   .cta{max-width:520px}
 }
-@media (prefers-reduced-motion:reduce){.page.out,.page.in{animation-duration:.01s}.cromo{transition:none}}
+@media (prefers-reduced-motion:reduce){.page.out,.page.in{animation-duration:.01s}.cromo{transition:none}.page.stick .cromo,.page.stick .cromo::after{animation:none}}
 </style>
 </head>
 <body>
@@ -178,19 +203,19 @@ a{color:inherit}
                   <rect x="27" y="3" width="46" height="17"/><rect x="27" y="105" width="46" height="17"/>
                   <rect x="41" y="0" width="18" height="3" fill="rgba(255,255,255,.35)"/><rect x="41" y="122" width="18" height="3" fill="rgba(255,255,255,.35)"/>
                 </svg>
-                <span class="m r" style="animation-name:r1"><i></i></span>
-                <span class="m r" style="animation-name:r2"><i></i></span>
-                <span class="m r" style="animation-name:r3"><i></i></span>
-                <span class="m r" style="animation-name:r4"><i></i></span>
-                <span class="m r k" style="animation-name:rk"><i></i></span>
-                <span class="m b" style="animation-name:b1"><i></i></span>
-                <span class="m b" style="animation-name:b2"><i></i></span>
-                <span class="m b" style="animation-name:b3"><i></i></span>
-                <span class="m b" style="animation-name:b4"><i></i></span>
-                <span class="m b k" style="animation-name:bk"><i></i></span>
+                <span class="m fcb" style="animation-name:r1"><i><img src="img/cromos/caras/pedri.png" alt=""></i></span>
+                <span class="m fcb" style="animation-name:r2"><i><img src="img/cromos/caras/raphinha.png" alt=""></i></span>
+                <span class="m fcb" style="animation-name:r3"><i><img src="img/cromos/caras/olmo.png" alt=""></i></span>
+                <span class="m fcb" style="animation-name:r4"><i><img src="img/cromos/caras/yamal.png" alt=""></i></span>
+                <span class="m fcb" style="animation-name:rk"><i><img src="img/cromos/caras/joangarcia.png" alt=""></i></span>
+                <span class="m rma" style="animation-name:b1"><i><img src="img/cromos/caras/bellingham.png" alt=""></i></span>
+                <span class="m rma" style="animation-name:b2"><i><img src="img/cromos/caras/mbappe.png" alt=""></i></span>
+                <span class="m rma" style="animation-name:b3"><i><img src="img/cromos/caras/valverde.png" alt=""></i></span>
+                <span class="m rma" style="animation-name:b4"><i><img src="img/cromos/caras/vinicius.png" alt=""></i></span>
+                <span class="m rma" style="animation-name:bk"><i><img src="img/cromos/caras/courtois.png" alt=""></i></span>
                 <span class="m ball" style="animation-name:ball"><i></i></span>
-                <span class="flash"></span><span class="gol">¡GOL!</span>
-                <span class="live">EN DIRECTO</span>
+                <span class="flash"></span><span class="gol g1">¡GOL!<small>YAMAL</small></span><span class="gol g2">¡GOL!<small>MBAPPÉ</small></span>
+                <span class="live">BARÇA · MADRID</span>
                 <span class="sheen"></span>
               </span>
               <span class="band"><b>Prórroga</b><span>Liga de LaLiga</span></span>
@@ -268,11 +293,14 @@ a{color:inherit}
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paint(){ prev.disabled=cur===0; next.disabled=cur===pages.length-1; label.textContent='Pág. '+(cur+1)+' de '+pages.length; }
   // Forward, the page on top folds back on the spine; backward, the earlier page folds back over.
+  // Sticks a page's cromos in again: drop the class, force a style flush so the animation restarts, add it back.
+  function stick(pg,d0){ pg.classList.remove('stick'); pg.style.setProperty('--d0',d0); void pg.offsetWidth; pg.classList.add('stick'); }
   function go(n){
     if(busy||n<0||n>=pages.length||n===cur) return;
     var from=pages[cur], to=pages[n], fwd=n>cur, moving=fwd?from:to;
     busy=true;
     (fwd?to:from).classList.add('on');
+    stick(to, fwd?'.45s':'.62s');
     moving.classList.add(fwd?'out':'in');
     setTimeout(function(){
       moving.classList.remove('out','in');
@@ -307,6 +335,7 @@ a{color:inherit}
     c.addEventListener('click',function(e){ if(held||moved||swiped){ e.preventDefault(); held=false; moved=false; swiped=false; } });
     c.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   });
+  stick(pages[0],'.15s');
   paint();
 })();
 </script>
